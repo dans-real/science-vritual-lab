@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AmpliLAB — Laboratorium Sains Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =================================================================
+     ICON SPRITE (inline SVG symbols, reused via <use>)
+     ================================================================= -->
+<svg style="display:none">
+  <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6.2L4.5 17a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L15 8.2V2"/><path d="M8 2h8"/><path d="M7.5 14h9"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0 0 4h13"/><path d="M19 18v3"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.2a8 8 0 0 1 15 0"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3.2 1 4.8 2 6H4c1-1.2 2-2.8 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="ic-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c-1-7 2-15 14-16-1 12-9 14-14 16Z"/><path d="M6 20c3-3 5-6 12-15"/></symbol>
+  <symbol id="ic-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h9"/><path d="M11 19c-3 0-4-2-4-4 0-2.5 2-3.5 3.5-4.8"/><path d="M14.5 5 11 8.5l3 3 3.5-3.5z"/><path d="M9.5 9.5 7 12"/><circle cx="6" cy="19" r="1.3"/></symbol>
+  <symbol id="ic-play-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M10 8.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-encyclopedia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2Z"/><path d="M18 20a2 2 0 0 0 2-2V8"/><path d="M8 9h6M8 13h6"/></symbol>
+  <symbol id="ic-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 9 8l4 6 2-3 6 8Z"/><circle cx="8" cy="6" r="1.4"/></symbol>
+  <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5h3Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5h-3Z"/><path d="M9 4v13M15 4v13"/></symbol>
+  <symbol id="ic-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/><path d="M9 14l2 2 4-4"/></symbol>
+  <symbol id="ic-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5"/><circle cx="12" cy="3.5" r="1.3"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><path d="M2 13h3M19 13h3"/></symbol>
+  <symbol id="ic-journal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="ic-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 12 21 4l-7 18-3-7-8-3Z"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".2" fill="currentColor"/></symbol>
+  <symbol id="ic-dots" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.3-1.7-2.9-2.2.7a7.6 7.6 0 0 0-2.6-1.5L14.4 3h-3.4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.2-.7-1.7 2.9 1.9 1.3a7.6 7.6 0 0 0 0 3l-1.9 1.3 1.7 2.9 2.2-.7c.75.66 1.63 1.18 2.6 1.5l.4 2.5h3.4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.2.7 1.7-2.9Z"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 4 6 4 9.5s-1.5 6.8-4 9.5c-2.5-2.7-4-6-4-9.5s1.5-6.8 4-9.5Z"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r=".25" fill="currentColor"/></symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+  <symbol id="ic-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="ic-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9.5 2.5h5"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="ic-resistor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l1.5-3 3 6 3-6 3 6 1.5-3H22"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8.9.8 1.5v.2h5.6v-.2c0-.6.3-1.1.8-1.5A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="ic-switch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="1.6"/><circle cx="19" cy="17" r="1.6"/><path d="M2 17h2.4M21.6 17H22M6.5 16 17 7"/></symbol>
+  <symbol id="ic-inductor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14a3 3 0 1 0 0-6M7 14a3 3 0 1 0 0-6M12 14a3 3 0 1 0 0-6M17 14a3 3 0 1 0 0-6M22 11h0"/></symbol>
+  <symbol id="ic-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M9 8h6M9 13h6"/></symbol>
+  <symbol id="ic-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6Z"/><path d="M9 13h1.5a1.5 1.5 0 0 0 0-3H9v6M14 10v6h1.6M14 13h1.4M18 10v6"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.3"/><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="19" r="2.3"/><path d="M8 10.8 16 6.2M8 13.2l8 4.6"/></symbol>
+  <symbol id="ic-quest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 12H1M23 12h-3.2M6 6l2 2M18 6l-2 2M6 18l2-2M18 18l-2-2"/><circle cx="12" cy="12" r="4.3"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ===========================================================
+       DESKTOP SIDEBAR
+       =========================================================== -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><use href="#ic-flask"/></svg></div>
+      <div class="sidebar__brand-text">
+        <strong>AMPLILAB</strong>
+        <span>Laboratorium Sains Digital</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__link" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</a>
+      <a href="#" class="sidebar__link" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</a>
+      <a href="#" class="sidebar__link" data-nav="modul"><svg><use href="#ic-book"/></svg>Modul</a>
+      <a href="#" class="sidebar__link" data-nav="aktivitas"><svg><use href="#ic-journal"/></svg>Aktivitas</a>
+      <a href="#" class="sidebar__link" data-nav="ensiklopedia"><svg><use href="#ic-encyclopedia"/></svg>Ensiklopedia</a>
+      <a href="#" class="sidebar__link" data-nav="video"><svg><use href="#ic-play-tv"/></svg>Video Sains</a>
+      <a href="#" class="sidebar__link" data-nav="ai-asisten"><svg><use href="#ic-robot"/></svg>AI Asisten</a>
+      <a href="#" class="sidebar__link" data-nav="dashboard-guru"><svg><use href="#ic-dashboard"/></svg>Dashboard Guru</a>
+      <a href="#" class="sidebar__link" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</a>
+    </nav>
+    <div class="sidebar__foot">
+      <a href="#" class="sidebar__user" data-nav="profil">
+        <span class="avatar-initials" aria-hidden="true">HC</span>
+        <div>
+          <strong>Handika Cahya</strong>
+          <span>Level 1 · Peneliti Muda</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===========================================================
+       MAIN COLUMN
+       =========================================================== -->
+  <div class="main-col">
+
+    <div class="topbar">
+      <div class="topbar__title" id="topbarTitle">Beranda</div>
+      <div class="topbar__actions">
+        <button class="icon-btn" data-nav="ai-asisten" title="AI Asisten" aria-label="AI Asisten">
+          <svg width="19" height="19"><use href="#ic-robot"/></svg>
+        </button>
+        <button class="icon-btn" title="Notifikasi" aria-label="Notifikasi">
+          <svg width="19" height="19"><use href="#ic-bell"/></svg>
+          <span class="badge-dot">1</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="screens">
+
+      <!-- =======================================================
+           1. SPLASH
+           ======================================================= -->
+      <section class="screen is-active" id="screen-splash" data-screen="splash">
+        <div class="splash">
+          <div class="statusbar">
+            <span>8:30</span>
+            <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+          </div>
+          <div class="splash__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#ic-flask"/></svg></div>
+          <h1>AMPLILAB</h1>
+          <p class="tag">Laboratorium Sains Digital</p>
+          <p class="splash__quote">Belajar Sains Jadi Lebih Seru,<br>Aman, dan Interaktif!</p>
+          <div class="splash__loader"><span></span></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2. LOGIN
+           ======================================================= -->
+      <section class="screen" id="screen-login" data-screen="login">
+        <div class="auth-page">
+          <div class="statusbar only-mobile">
+            <span>8:30</span>
+            <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+          </div>
+
+          <div class="auth-wrap">
+            <div class="auth-hero hidden-mobile">
+              <div class="auth-brand__icon" style="margin-bottom:18px;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#ic-flask"/></svg></div>
+              <h3>Setiap eksperimen dimulai dengan satu pertanyaan kecil.</h3>
+              <p>Simulasikan reaksi kimia, rangkaian listrik, dan jaringan tubuh tanpa perlu laboratorium fisik. Aman, interaktif, dan bisa diulang sampai paham.</p>
+            </div>
+
+            <div class="auth-form-col">
+              <div class="auth-brand">
+                <div class="auth-brand__icon only-mobile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#ic-flask"/></svg></div>
+                <div>
+                  <h1>AMPLILAB</h1>
+                  <p>Laboratorium Sains Digital</p>
+                </div>
+              </div>
+
+              <div class="auth-card">
+                <h2>Selamat Datang Kembali!</h2>
+                <p>Masuk untuk melanjutkan belajar sains.</p>
+
+                <form id="loginForm" onsubmit="return false;">
+                  <div class="field">
+                    <label for="loginUser">Email atau Username</label>
+                    <input class="input" id="loginUser" type="text" placeholder="Masukkan Email atau username">
+                  </div>
+                  <div class="field">
+                    <label for="loginPass">Kata Sandi</label>
+                    <div class="field__control">
+                      <input class="input" id="loginPass" type="password" placeholder="Masukkan kata sandi">
+                      <button type="button" class="field__icon-btn" aria-label="Tampilkan kata sandi" data-toggle-pass="loginPass">
+                        <svg width="20" height="20"><use href="#ic-eye"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <a href="#" class="auth-forgot">Lupa kata sandi?</a>
+                  <button type="submit" class="btn btn-primary btn-block" data-nav="beranda">Masuk</button>
+                </form>
+
+                <div class="auth-divider">atau masuk dengan</div>
+
+                <button class="btn btn-google btn-block">
+                  <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.55-1.84.86-3.06.86-2.35 0-4.34-1.58-5.05-3.71H.97v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.95 10.71A5.4 5.4 0 0 1 3.66 9c0-.59.1-1.17.29-1.71V4.96H.97A9 9 0 0 0 0 9c0 1.45.35 2.83.97 4.04l2.98-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .97 4.96L3.95 7.3C4.66 5.16 6.65 3.58 9 3.58Z"/></svg>
+                  Masuk dengan Google
+                </button>
+
+                <p class="auth-foot">Belum punya akun? <a href="#" data-nav="login">Daftar disini</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. BERANDA (HOME)
+           ======================================================= -->
+      <section class="screen" id="screen-beranda" data-screen="beranda">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+
+        <div class="home-header">
+          <div>
+            <h1>Halo, Handika 👋</h1>
+            <p>Semangat belajar hari ini!</p>
+          </div>
+          <button class="icon-btn" data-nav="ai-asisten" aria-label="Notifikasi">
+            <svg width="19" height="19"><use href="#ic-bell"/></svg>
+            <span class="badge-dot">1</span>
+          </button>
+        </div>
+
+        <div class="home-grid-desktop">
+          <div>
+            <div class="level-banner">
+              <div class="flex-row gap-10">
+                <div class="level-banner__badge">🥇</div>
+                <div class="level-banner__info">
+                  <strong>Level 1</strong>
+                  <span>Peneliti Muda</span>
+                </div>
+              </div>
+              <div class="level-banner__xp">
+                <span>XP Saya</span>
+                <strong>2.450 XP</strong>
+              </div>
+              <div class="level-banner__progress-wrap">
+                <div class="progress"><div class="progress__fill" style="width:62%"></div></div>
+              </div>
+            </div>
+
+            <div class="challenge-banner">
+              <div class="challenge-banner__text">
+                <p class="challenge-banner__eyebrow">Yuk, Selesaikan tantangan hari ini!</p>
+                <p class="challenge-banner__title">Daily Challenge</p>
+                <button class="btn btn-secondary" data-nav="daily-challenge">Mulai</button>
+              </div>
+              <img src="assets/3.png" alt="" style="display:none">
+              <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"><use href="#ic-flask"/></svg>
+            </div>
+
+            <div class="section-head"><h2>Fitur Utama</h2></div>
+            <div class="feature-grid">
+              <button class="feature-tile" data-nav="praktikum">
+                <span class="feature-tile__icon" style="background:#EFE7FB;color:#6C4AB6"><svg><use href="#ic-flask"/></svg></span>
+                <span>Simulasi Kimia</span>
+              </button>
+              <button class="feature-tile" data-nav="praktikum">
+                <span class="feature-tile__icon" style="background:#FDEEDF;color:#E0833F"><svg><use href="#ic-bolt"/></svg></span>
+                <span>Simulasi Fisika</span>
+              </button>
+              <button class="feature-tile" data-nav="mikroskop">
+                <span class="feature-tile__icon" style="background:#E6F6EA;color:#2F9E5B"><svg><use href="#ic-microscope"/></svg></span>
+                <span>Mikroskop AR</span>
+              </button>
+              <button class="feature-tile" data-nav="modul">
+                <span class="feature-tile__icon" style="background:#E5EAFB;color:#3B4DAE"><svg><use href="#ic-book"/></svg></span>
+                <span>Modul</span>
+              </button>
+              <button class="feature-tile" data-nav="video">
+                <span class="feature-tile__icon" style="background:#FCE8E8;color:#D8413F"><svg><use href="#ic-play-tv"/></svg></span>
+                <span>Video Sains</span>
+              </button>
+              <button class="feature-tile" data-nav="ensiklopedia">
+                <span class="feature-tile__icon" style="background:#F1E9FB;color:#7B4AC9"><svg><use href="#ic-encyclopedia"/></svg></span>
+                <span>Ensiklopedia</span>
+              </button>
+              <button class="feature-tile" data-nav="science-quest">
+                <span class="feature-tile__icon" style="background:#E6F6EA;color:#2F9E5B"><svg><use href="#ic-mountain"/></svg></span>
+                <span>Science Quest</span>
+              </button>
+              <button class="feature-tile" data-nav="kuis">
+                <span class="feature-tile__icon" style="background:#FDF1DC;color:#E0A030"><svg><use href="#ic-brain"/></svg></span>
+                <span>Kuis Adaptif</span>
+              </button>
+              <button class="feature-tile" data-nav="daily-challenge">
+                <span class="feature-tile__icon" style="background:#E6F6EA;color:#1FAE5F"><svg><use href="#ic-calendar-check"/></svg></span>
+                <span>Daily Challenges</span>
+              </button>
+              <button class="feature-tile" data-nav="ai-asisten">
+                <span class="feature-tile__icon" style="background:#E5EAFB;color:#4F46E5"><svg><use href="#ic-robot"/></svg></span>
+                <span>AI Asisten</span>
+              </button>
+              <button class="feature-tile" data-nav="jurnal">
+                <span class="feature-tile__icon" style="background:#E6F2F6;color:#1C8FA0"><svg><use href="#ic-journal"/></svg></span>
+                <span>Jurnal Praktikum</span>
+              </button>
+              <button class="feature-tile" data-nav="dashboard-guru">
+                <span class="feature-tile__icon" style="background:#E5EAFB;color:#3B4DAE"><svg><use href="#ic-dashboard"/></svg></span>
+                <span>Dashboard</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-top:0"><h2>Ringkasan Aktivitas</h2></div>
+            <div class="card activity-summary" style="margin-top:0">
+              <div class="activity-summary__row">
+                <div class="activity-summary__item">
+                  <span class="ic">🧪</span>
+                  <strong>0</strong>
+                  <span>Praktikum Selesai</span>
+                </div>
+                <div class="activity-summary__item">
+                  <span class="ic">🎯</span>
+                  <strong>0</strong>
+                  <span>Tantangan Selesai</span>
+                </div>
+                <div class="activity-summary__item">
+                  <span class="ic">⭐</span>
+                  <strong>0%</strong>
+                  <span>Kuis Benar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item is-active" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           4. PROFIL
+           ======================================================= -->
+      <section class="screen" id="screen-profil" data-screen="profil">
+        <div class="profile-hero">
+          <div class="statusbar only-mobile">
+            <span>8:30</span>
+            <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+          </div>
+          <div class="profile-hero__row">
+            <span class="avatar-initials avatar-initials--lg" aria-hidden="true">HC</span>
+            <div>
+              <h2>Handika Cahya</h2>
+              <p>Siswa</p>
+              <div class="profile-hero__level">🥇 Level 1 · Peneliti Muda</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-desktop-grid">
+          <div>
+            <div class="card profile-stats">
+              <div class="profile-stats__item"><span>XP Saya</span><strong>2.450 XP</strong></div>
+              <div class="profile-stats__item"><span>Badge</span><strong>12</strong></div>
+              <div class="profile-stats__item"><span>Rangking</span><strong>Top 50%</strong></div>
+            </div>
+
+            <div class="learn-progress hidden-mobile">
+              <h3>Progres Belajar</h3>
+              <div class="lp-row">
+                <span class="ic" style="background:#F1E9FB;color:#6C4AB6">🧪</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Kimia</span><span>10%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:10%;background:#6C4AB6"></div></div>
+                </div>
+              </div>
+              <div class="lp-row">
+                <span class="ic" style="background:#FDEEDF;color:#E0833F">⚡</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Fisika</span><span>20%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:20%;background:#E0833F"></div></div>
+                </div>
+              </div>
+              <div class="lp-row">
+                <span class="ic" style="background:#E6F6EA;color:#2F9E5B">🌱</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Biologi</span><span>10%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:10%;background:#2F9E5B"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="learn-progress only-mobile">
+              <h3>Progres Belajar</h3>
+              <div class="lp-row">
+                <span class="ic" style="background:#F1E9FB;color:#6C4AB6">🧪</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Kimia</span><span>10%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:10%;background:#6C4AB6"></div></div>
+                </div>
+              </div>
+              <div class="lp-row">
+                <span class="ic" style="background:#FDEEDF;color:#E0833F">⚡</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Fisika</span><span>20%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:20%;background:#E0833F"></div></div>
+                </div>
+              </div>
+              <div class="lp-row">
+                <span class="ic" style="background:#E6F6EA;color:#2F9E5B">🌱</span>
+                <div class="lp-row__body">
+                  <div class="lp-row__top"><span>Biologi</span><span>10%</span></div>
+                  <div class="progress"><div class="progress__fill" style="width:10%;background:#2F9E5B"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card settings-list">
+              <a href="#" class="settings-row"><svg><use href="#ic-gear"/></svg>Pengaturan akun<svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row"><svg><use href="#ic-bell"/></svg>Notifikasi<svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row"><svg><use href="#ic-globe"/></svg>Bahasa<span class="settings-row__value">Bahasa Indonesia</span><svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row"><svg><use href="#ic-moon"/></svg>Tema<span class="settings-row__value">Terang</span><svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row"><svg><use href="#ic-info"/></svg>Tentang Aplikasi<svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row"><svg><use href="#ic-help"/></svg>Bantuan &amp; FAQ<svg class="settings-row__chev" width="17" height="17"><use href="#ic-chev-right"/></svg></a>
+              <a href="#" class="settings-row danger" data-nav="login"><svg><use href="#ic-logout"/></svg>Keluar</a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+      </section>
+
+      <!-- =======================================================
+           5. AI LAB ASISTEN
+           ======================================================= -->
+      <section class="screen" id="screen-ai-asisten" data-screen="ai-asisten">
+        <div class="chat-page">
+          <div class="statusbar only-mobile">
+            <span>8:30</span>
+            <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+          </div>
+          <div class="chat-header">
+            <button class="chat-header__back" data-nav-back aria-label="Kembali"><svg width="22" height="22"><use href="#ic-back"/></svg></button>
+            <div class="chat-header__info">
+              <strong>AI Lab Asisten</strong>
+              <span>Online</span>
+            </div>
+            <button class="chat-header__back" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <div class="msg from-bot">
+              <div class="msg__avatar">🤖</div>
+              <div class="msg__bubble">
+                Halo Saya AMPLILAB Asisten 🧪<br><br>
+                Ada yang bisa saya bantu tentang eksperimen atau konsep sains?
+              </div>
+            </div>
+            <div class="msg from-user">
+              <div class="msg__avatar">🙂</div>
+              <div class="msg__bubble">Kenapa larutan saya tidak berubah warna?</div>
+            </div>
+            <div class="msg from-bot">
+              <div class="msg__avatar">🤖</div>
+              <div class="msg__bubble">
+                Kemungkinan penyebabnya bisa beberapa hal, yuk cek bersama
+                <ol>
+                  <li>Indikator Belum ditambahkan</li>
+                  <li>Konsentrasi larutan terlalu encer</li>
+                  <li>Titik Akhir Belum tercapai</li>
+                </ol>
+                Mau saya jelaskan lebih detail tentang salah satunya?
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <input class="input" type="text" placeholder="Ketik pertanyaan...">
+            <button class="chat-send" aria-label="Kirim"><svg width="19" height="19"><use href="#ic-send"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           6. PRAKTIKUM (LIST)
+           ======================================================= -->
+      <section class="screen" id="screen-praktikum" data-screen="praktikum">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="content-shell">
+          <div class="pagehead" style="padding:6px 0 14px;">
+            <span style="font-size:20px;">🧫</span>
+            <div class="pagehead__title">Praktikum</div>
+            <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+          </div>
+          <p style="margin:0 0 16px;color:var(--c-text-soft);font-size:14px;" class="hidden-mobile">Pilih kategori eksperimen yang ingin kamu lakukan</p>
+
+          <div class="chip-row">
+            <button class="chip is-active" data-filter="semua">Semua</button>
+            <button class="chip" data-filter="kimia">Kimia</button>
+            <button class="chip" data-filter="fisika">Fisika</button>
+            <button class="chip" data-filter="biologi">Biologi</button>
+          </div>
+
+          <div class="section-head">
+            <h2>Simulasi Populer</h2>
+            <a href="#">Lihat Semua</a>
+          </div>
+
+          <div class="grid-4">
+            <div class="card sim-card" data-nav="sim-titrasi">
+              <img class="sim-card__img" src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&q=60" alt="Titrasi Asam Basa">
+              <div class="sim-card__body"><strong>Titrasi Asam Basa</strong><span>Kimia</span></div>
+            </div>
+            <div class="card sim-card" data-nav="circuit-builder">
+              <img class="sim-card__img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=60" alt="Circuit Builder">
+              <div class="sim-card__body"><strong>Circuit Builder</strong><span>Fisika</span></div>
+            </div>
+            <div class="card sim-card" data-nav="detail-praktikum">
+              <img class="sim-card__img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=60" alt="Mekanika Gerak">
+              <div class="sim-card__body"><strong>Mekanika Gerak</strong><span>Fisika</span></div>
+            </div>
+            <div class="card sim-card" data-nav="mikroskop">
+              <img class="sim-card__img" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=400&q=60" alt="Sel Hewan AR">
+              <div class="sim-card__body"><strong>Sel Hewan (AR)</strong><span>Biologi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item is-active" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           7. DETAIL PRAKTIKUM (template sebelum mulai)
+           ======================================================= -->
+      <section class="screen" id="screen-detail-praktikum" data-screen="detail-praktikum">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="content-shell" style="max-width:760px;">
+          <div class="pagehead">
+            <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+            <div class="pagehead__title">Detail Praktikum</div>
+          </div>
+
+          <div class="card detail-block">
+            <h3>Mekanika Gerak</h3>
+            <h4>Tujuan</h4>
+            <p>Mengamati dan menganalisis gerak suatu benda untuk memahami konsep kecepatan, percepatan, dan gaya yang bekerja padanya.</p>
+          </div>
+
+          <h4 style="margin:0 0 8px;font-size:14px;font-weight:700;">Alat dan bahan</h4>
+          <div class="card" style="padding:16px;margin-bottom:16px;">
+            <div class="empty-box">Daftar alat &amp; bahan akan tampil di sini</div>
+          </div>
+
+          <h4 style="margin:0 0 8px;font-size:14px;font-weight:700;">Estimasi Waktu</h4>
+          <div class="card" style="padding:16px;">
+            <div class="empty-box">± 20 menit</div>
+          </div>
+
+          <div style="padding:24px 0 8px;">
+            <button class="btn btn-primary btn-block" data-nav="beranda">Mulai Praktikum</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           8. SIMULASI TITRASI ASAM BASA
+           ======================================================= -->
+      <section class="screen" id="screen-sim-titrasi" data-screen="sim-titrasi">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Simulasi Titrasi Asam Basa</div>
+        </div>
+
+        <div class="content-shell">
+          <div class="sim-desktop-grid">
+            <div>
+              <div class="sim-stage">
+                <div class="sim-stage__flask-wrap">
+                  <div class="card sim-readout" style="position:absolute;left:0;top:6px;width:128px;">
+                    <span>Larutan</span><strong>NaOH</strong>
+                    <span style="margin-top:8px;">0.100 M</span>
+                    <span style="margin-top:8px;">Volume</span><strong id="titVolume">18.40 mL</strong>
+                  </div>
+
+                  <svg width="170" height="230" viewBox="0 0 170 230" style="margin:0 auto;">
+                    <!-- buret stand -->
+                    <rect x="80" y="0" width="10" height="60" fill="#444" rx="2"/>
+                    <rect x="60" y="0" width="50" height="14" fill="#888" rx="3"/>
+                    <rect x="60" y="58" width="50" height="10" fill="#888" rx="2"/>
+                    <circle cx="85" cy="74" r="6" fill="#888"/>
+                    <rect x="83" y="78" width="4" height="10" fill="#888"/>
+                    <!-- erlenmeyer flask -->
+                    <path d="M75 110 L75 150 L40 205 Q35 215 50 215 L120 215 Q135 215 130 205 L95 150 L95 110 Z" fill="#9B4FBE" opacity="0.85" stroke="#7c3aad" stroke-width="2"/>
+                    <path d="M70 105 L100 105 L100 112 L70 112 Z" fill="none" stroke="#7c3aad" stroke-width="2"/>
+                    <ellipse cx="85" cy="208" rx="46" ry="8" fill="#ffffff" opacity=".18"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:14px;padding:0 20px;">
+                <div class="card sim-readout" style="flex:1;"><span>pH</span><strong>7.00</strong></div>
+                <div class="card sim-readout" style="flex:1;"><span>Suhu</span><strong>25.3 C</strong></div>
+              </div>
+
+              <div class="ph-scale">
+                <p class="ph-scale__title">pH scale</p>
+                <div class="ph-scale__row">
+                  <span style="font-size:11px;font-weight:700;color:var(--c-text-soft);">Asam</span>
+                  <div class="ph-scale__bar"><div class="ph-scale__marker" style="left:50%" id="phMarker"></div></div>
+                  <span style="font-size:11px;font-weight:700;color:var(--c-text-soft);">Basa</span>
+                </div>
+                <div class="ph-scale__labels"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span></div>
+                <div class="ph-scale__zones"><span style="color:#E11D2E">Acidic</span><span style="color:#1E9E7C">Neutral</span><span style="color:#3A2DBF">Alkaline</span></div>
+              </div>
+
+              <div class="card reaction-box">
+                <span class="label">Reaksi</span>
+                <strong>HCl + NaOH → NaCl + H<sub>2</sub>O</strong>
+              </div>
+            </div>
+
+            <div>
+              <div class="molarity-calc">
+                <h4>Kalkulator Molaritas</h4>
+                <div class="molarity-grid">
+                  <div class="field"><label>M1 ()</label><input class="input" id="m1" value="0.100"></div>
+                  <div class="field"><label>V1 ()</label><input class="input" id="v1" value="18.40"></div>
+                  <div class="field"><label>M2 (M)</label><input class="input" id="m2" value="0.100"></div>
+                  <div class="field"><label>V2</label><input class="input" id="v2" value="18.40"></div>
+                </div>
+              </div>
+
+              <div class="sim-actions">
+                <button class="btn btn-secondary" id="titReset">Reset</button>
+                <button class="btn btn-primary" id="titHitung">Hitung</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           9. MIKROSKOP AR
+           ======================================================= -->
+      <section class="screen" id="screen-mikroskop" data-screen="mikroskop">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Mikroskop AR</div>
+          <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+        </div>
+
+        <div class="content-shell">
+          <div class="ar-page-grid">
+            <div class="ar-stage">
+              <img class="bg" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=900&q=60" alt="Latar belakang daun hijau">
+              <div class="ar-zoom-badge">40k</div>
+              <div class="ar-zoom-slider"><span></span></div>
+              <button class="ar-search-btn" aria-label="Cari"><svg width="18" height="18"><use href="#ic-search"/></svg></button>
+              <svg viewBox="0 0 300 300" style="position:absolute;inset:0;width:100%;height:100%;">
+                <circle cx="150" cy="170" r="108" fill="#0b0b0b"/>
+                <circle cx="150" cy="170" r="92" fill="#9ecf6a" opacity=".9"/>
+                <g stroke="#5a8f3a" stroke-width="3" opacity=".85">
+                  <line x1="70" y1="100" x2="100" y2="240"/>
+                  <line x1="95" y1="90" x2="120" y2="245"/>
+                  <line x1="120" y1="85" x2="140" y2="250"/>
+                  <line x1="150" y1="82" x2="160" y2="252"/>
+                  <line x1="180" y1="85" x2="180" y2="250"/>
+                  <line x1="205" y1="92" x2="200" y2="245"/>
+                  <line x1="228" y1="105" x2="215" y2="238"/>
+                </g>
+                <circle cx="150" cy="170" r="108" fill="none" stroke="#000" stroke-width="20"/>
+              </svg>
+              <div class="ar-controls">
+                <button><svg><use href="#ic-left"/></svg>Kiri</button>
+                <button><svg><use href="#ic-right"/></svg>Kanan</button>
+                <button><svg><use href="#ic-rotate"/></svg>Putar</button>
+                <button><svg><use href="#ic-timer"/></svg>Reset</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="card ar-info-bar">
+                <strong>Jaringan Daun (Tumbuhan)</strong>
+                <a href="#">Detail</a>
+              </div>
+              <div class="card" style="margin-top:14px;padding:18px;">
+                <h4 style="margin:0 0 8px;font-size:13.5px;">Cara pakai</h4>
+                <p style="margin:0;font-size:13.5px;color:var(--c-text-soft);line-height:1.7;">
+                  Arahkan kamera ke spesimen, gunakan slider untuk memperbesar, lalu geser kiri/kanan untuk menjelajah jaringan sel secara detail.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item is-active" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           10. MODUL (LIST)
+           ======================================================= -->
+      <section class="screen" id="screen-modul" data-screen="modul">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="content-shell">
+          <div class="pagehead" style="padding:6px 0 4px;">
+            <span style="font-size:20px;">📚</span>
+            <div class="pagehead__title">Modul</div>
+            <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+          </div>
+          <p style="margin:0 0 16px;color:var(--c-text-soft);font-size:14px;">Materi dan Panduan Praktikum</p>
+
+          <div class="chip-row">
+            <button class="chip is-active" data-filter="semua">Semua</button>
+            <button class="chip" data-filter="kimia">Kimia</button>
+            <button class="chip" data-filter="fisika">Fisika</button>
+            <button class="chip" data-filter="biologi">Biologi</button>
+          </div>
+
+          <div class="list-stack" style="margin-top:18px;">
+            <div class="card modul-row" data-nav="modul-detail">
+              <div class="modul-row__icon" style="background:var(--grad-card);"><svg width="22" height="22" stroke="#fff"><use href="#ic-flask"/></svg></div>
+              <div class="modul-row__body">
+                <strong>Modul Titrasi Asam Basa</strong>
+                <span class="meta">Kimia &nbsp;•&nbsp; 6 Langkah</span>
+                <div class="modul-row__progress">
+                  <div class="progress"><div class="progress__fill" style="width:60%;background:var(--c-primary-500);"></div></div>
+                  <span>60%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card modul-row" data-nav="modul-detail">
+              <div class="modul-row__icon" style="background:#E0833F;"><svg width="22" height="22" stroke="#fff" fill="none"><text x="11" y="16" font-size="14" fill="#fff" text-anchor="middle" stroke="none">Ω</text></svg></div>
+              <div class="modul-row__body">
+                <strong>Modul Hukum Ohm</strong>
+                <span class="meta">Fisika &nbsp;•&nbsp; 5 Langkah</span>
+                <div class="modul-row__progress">
+                  <div class="progress"><div class="progress__fill" style="width:40%;background:#E0833F;"></div></div>
+                  <span>40%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card modul-row" data-nav="modul-detail">
+              <div class="modul-row__icon" style="background:#3A7BD5;"><svg width="22" height="22" stroke="#fff"><use href="#ic-bolt"/></svg></div>
+              <div class="modul-row__body">
+                <strong>Modul Gerak Parabola</strong>
+                <span class="meta">Fisika &nbsp;•&nbsp; 7 Langkah</span>
+                <div class="modul-row__progress">
+                  <div class="progress"><div class="progress__fill" style="width:0%;"></div></div>
+                  <span>0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card modul-row" data-nav="modul-detail">
+              <div class="modul-row__icon" style="background:#2F9E5B;"><svg width="22" height="22" stroke="#fff"><use href="#ic-leaf"/></svg></div>
+              <div class="modul-row__body">
+                <strong>Modul Struktur Sel</strong>
+                <span class="meta">Biologi &nbsp;•&nbsp; 5 Langkah</span>
+                <div class="modul-row__progress">
+                  <div class="progress"><div class="progress__fill" style="width:80%;background:#2F9E5B;"></div></div>
+                  <span>80%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card modul-row" data-nav="modul-detail">
+              <div class="modul-row__icon" style="background:#2F9E5B;"><svg width="22" height="22" stroke="#fff"><use href="#ic-leaf"/></svg></div>
+              <div class="modul-row__body">
+                <strong>Modul Ekosistem</strong>
+                <span class="meta">Biologi &nbsp;•&nbsp; 4 Langkah</span>
+                <div class="modul-row__progress">
+                  <div class="progress"><div class="progress__fill" style="width:20%;background:#2F9E5B;"></div></div>
+                  <span>20%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item is-active" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           11. MODUL PRAKTIKUM (DETAIL STEPS)
+           ======================================================= -->
+      <section class="screen" id="screen-modul-detail" data-screen="modul-detail">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Modul Praktikum</div>
+          <button class="pagehead__action" aria-label="Info"><svg width="20" height="20"><use href="#ic-info"/></svg></button>
+        </div>
+
+        <div class="content-shell" style="max-width:760px;">
+          <div class="modul-hero">
+            <div class="modul-hero__text">
+              <span class="eyebrow">Modul 1</span>
+              <h3>Titrasi Asam Basa</h3>
+              <div class="meta">Progres: 2/6 Langkah</div>
+            </div>
+            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"><use href="#ic-flask"/></svg>
+          </div>
+
+          <div class="step-list">
+            <div class="step-row is-done"><span class="step-row__num"><svg width="15" height="15"><use href="#ic-check"/></svg></span><span class="step-row__label">Persiapan Alat dan Bahan</span><span class="step-row__num"><svg width="15" height="15"><use href="#ic-check"/></svg></span></div>
+            <div class="step-row is-done"><span class="step-row__num"><svg width="15" height="15"><use href="#ic-check"/></svg></span><span class="step-row__label">Membuat Larutan Uji</span><span class="step-row__num"><svg width="15" height="15"><use href="#ic-check"/></svg></span></div>
+            <div class="step-row is-current" data-nav="sim-titrasi"><span class="step-row__num">3</span><span class="step-row__label">Melakukan Titrasi</span><svg class="step-row__chev" width="18" height="18"><use href="#ic-right"/></svg></div>
+            <div class="step-row is-locked"><span class="step-row__num">4</span><span class="step-row__label">Mencatat Hasil Pengamatan</span><svg class="step-row__chev" width="16" height="16" style="opacity:.4"><use href="#ic-chev-right"/></svg></div>
+            <div class="step-row is-locked"><span class="step-row__num">5</span><span class="step-row__label">Analisis Data</span><svg class="step-row__chev" width="16" height="16" style="opacity:.4"><use href="#ic-chev-right"/></svg></div>
+            <div class="step-row is-locked"><span class="step-row__num">6</span><span class="step-row__label">Kesimpulan</span><svg class="step-row__chev" width="16" height="16" style="opacity:.4"><use href="#ic-chev-right"/></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           12. DASHBOARD GURU
+           ======================================================= -->
+      <section class="screen" id="screen-dashboard-guru" data-screen="dashboard-guru">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="content-shell">
+          <div class="teacher-topbar">
+            <div class="pagehead" style="padding:0;">
+              <button class="pagehead__back only-mobile" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+              <h1>Dashboard Guru</h1>
+            </div>
+            <div class="class-select">X IPA 1 <svg width="14" height="14"><use href="#ic-chev-right" style="transform:rotate(90deg)"/></svg></div>
+          </div>
+
+          <div class="teacher-desktop-grid">
+            <div>
+              <p style="font-size:13px;font-weight:700;color:var(--c-text-soft);margin:0 0 10px;">Ringkasan Kelas</p>
+              <div class="kpi-grid">
+                <div class="card kpi-card"><span>Jumlah Siswa</span><strong class="green">32</strong></div>
+                <div class="card kpi-card"><span>Aktif Minggu Ini</span><strong class="purple">29</strong></div>
+                <div class="card kpi-card"><span>Rata-rata Skor</span><strong class="purple">76,4</strong></div>
+                <div class="card kpi-card"><span>XP Kelas</span><strong>24.850</strong></div>
+              </div>
+
+              <div class="card chart-card">
+                <div class="chart-card__head">
+                  <strong>Aktivitas Siswa</strong>
+                  <div class="chart-legend"><span><i style="background:var(--c-primary-500)"></i>Selesai</span><span><i style="background:#D9DBEF"></i>Belum</span></div>
+                </div>
+                <div class="bars">
+                  <div class="bar-group"><div class="bar" style="height:88%;background:var(--c-primary-500)"></div><div class="bar" style="height:50%;background:#D9DBEF"></div></div>
+                  <div class="bar-group"><div class="bar" style="height:74%;background:var(--c-primary-500)"></div><div class="bar" style="height:60%;background:#D9DBEF"></div></div>
+                  <div class="bar-group"><div class="bar" style="height:48%;background:var(--c-primary-500)"></div><div class="bar" style="height:30%;background:#D9DBEF"></div></div>
+                  <div class="bar-group"><div class="bar" style="height:62%;background:var(--c-primary-500)"></div><div class="bar" style="height:24%;background:#D9DBEF"></div></div>
+                  <div class="bar-group"><div class="bar" style="height:48%;background:var(--c-primary-500)"></div><div class="bar" style="height:14%;background:#D9DBEF"></div></div>
+                </div>
+                <div class="bar-labels"><span>Simulasi</span><span>Modul</span><span>Kuis</span><span>Challenge</span><span>Video</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card dropdown-row"><span>Daftar Siswa</span><svg width="16" height="16"><use href="#ic-chev-right" style="transform:rotate(90deg)"/></svg></div>
+              <div class="card dropdown-row" style="margin-top:14px;border:1.5px solid var(--c-primary-400);"><span>Siswa Perlu Perhatian</span><svg width="16" height="16"><use href="#ic-chev-right" style="transform:rotate(90deg)"/></svg></div>
+
+              <div class="list-stack" style="margin-top:16px;">
+                <div class="card student-row">
+                  <div class="avatar-icon"><svg width="18" height="18"><use href="#ic-user"/></svg></div>
+                  <div class="student-row__body"><strong>Ahmad</strong><span>Modul 1 belum selesai</span></div>
+                  <button class="btn btn-primary btn-sm">Lihat</button>
+                </div>
+                <div class="card student-row">
+                  <div class="avatar-icon"><svg width="18" height="18"><use href="#ic-user"/></svg></div>
+                  <div class="student-row__body"><strong>Nisa</strong><span>Skor Kuis Rendah</span></div>
+                  <button class="btn btn-primary btn-sm">Lihat</button>
+                </div>
+                <div class="card student-row">
+                  <div class="avatar-icon"><svg width="18" height="18"><use href="#ic-user"/></svg></div>
+                  <div class="student-row__body"><strong>Budi</strong><span>Belum Ikut Tantangan</span></div>
+                  <button class="btn btn-primary btn-sm">Lihat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item is-active" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           13. DAILY CHALLENGE
+           ======================================================= -->
+      <section class="screen" id="screen-daily-challenge" data-screen="daily-challenge">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Daily Challenge</div>
+          <button class="pagehead__action" aria-label="Info"><svg width="20" height="20"><use href="#ic-info"/></svg></button>
+        </div>
+
+        <div class="content-shell" style="max-width:720px;">
+          <div class="card challenge-detail">
+            <div class="challenge-detail__top">
+              <div>
+                <span class="eyebrow">Tantangan Hari Ini</span>
+                <h3>Ukur laju kapilaritas air pada batang tanaman</h3>
+              </div>
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#2F9E5B" stroke-width="1.3"><use href="#ic-leaf"/></svg>
+            </div>
+            <p class="desc">Amati dan catat bagaimana air merambat naik melalui batang tanaman</p>
+
+            <h4 style="margin:22px 0 4px;font-size:15px;font-family:var(--font-display);">Langkah Singkat</h4>
+            <ul class="steps-numbered">
+              <li><span class="num">1</span>Siapkan tanaman dan gelas berisi air berwarna</li>
+              <li><span class="num">2</span>Tandai tinggi awal air pada batang</li>
+              <li><span class="num">3</span>Amati setiap 10 menit selama 1 jam</li>
+              <li><span class="num">4</span>Cetak hasil dan unggah</li>
+            </ul>
+          </div>
+
+          <div style="padding:22px 0 8px;">
+            <button class="btn btn-primary btn-block" data-nav="jurnal">Mulai Observasi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           14. KUIS KIMIA (ADAPTIF)
+           ======================================================= -->
+      <section class="screen" id="screen-kuis" data-screen="kuis">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Kuis Kimia</div>
+          <button class="pagehead__action" aria-label="Info"><svg width="20" height="20"><use href="#ic-info"/></svg></button>
+        </div>
+
+        <div class="content-shell" style="max-width:680px;">
+          <div class="level-banner" style="margin:0 0 16px;">
+            <div class="flex-row gap-10">
+              <div class="level-banner__badge">🥇</div>
+              <div class="level-banner__info"><strong>Level 1</strong><span>Peneliti Muda</span></div>
+            </div>
+            <div class="level-banner__xp"><span>XP Saya</span><strong>2.450 XP</strong></div>
+          </div>
+
+          <div class="card">
+            <div class="quiz-progress">Pertanyaan 3 dari 10</div>
+            <div class="quiz-question">Jika konsentrasi larutan asam diperbesar 2 kali, maka pH larutan akan menjadi...</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-opt="A">A. Bertambah 2</button>
+              <button class="quiz-option is-selected" data-opt="B">B. Berkurang 2</button>
+              <button class="quiz-option" data-opt="C">C. Tetap</button>
+              <button class="quiz-option" data-opt="D">D. Tidak dapat ditentukan</button>
+            </div>
+            <div class="quiz-feedback">
+              <strong>Benar! 🎉</strong>
+              <p>Ketika konsentrasi asam naik 2 kali, maka pH akan berkurang karena sifat logaritma</p>
+            </div>
+            <div style="padding:18px 20px 22px;">
+              <button class="btn btn-primary btn-block" data-nav="kuis">Pertanyaan Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           15. VIDEO SAINS
+           ======================================================= -->
+      <section class="screen" id="screen-video" data-screen="video">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Video</div>
+          <div style="display:flex;gap:6px;">
+            <button class="pagehead__action" aria-label="Cari"><svg width="19" height="19"><use href="#ic-search"/></svg></button>
+            <button class="pagehead__action" aria-label="Unduh"><svg width="19" height="19"><use href="#ic-download"/></svg></button>
+          </div>
+        </div>
+
+        <div class="content-shell">
+          <div class="grid-2">
+            <div class="card video-row" style="flex-direction:column;align-items:stretch;">
+              <div class="video-row__thumb" style="width:100%;height:150px;">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&q=60" alt="APD di Laboratorium">
+                <div class="play"><svg><use href="#ic-play-tv"/></svg></div>
+                <span class="dur">06.55</span>
+              </div>
+              <div style="padding:12px 4px 4px;">
+                <strong style="font-size:14px;line-height:1.35;">Tata Cara Penggunaan APD di Laboratorium</strong>
+                <div class="video-row__body__bottom" style="margin-top:10px;">
+                  <span>06.55</span>
+                  <button class="btn btn-secondary btn-sm">Unduh</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card video-row" style="flex-direction:column;align-items:stretch;">
+              <div class="video-row__thumb" style="width:100%;height:150px;">
+                <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=500&q=60" alt="Bahaya Bahan Kimia Korosif">
+                <div class="play"><svg><use href="#ic-play-tv"/></svg></div>
+                <span class="dur">03.46</span>
+              </div>
+              <div style="padding:12px 4px 4px;">
+                <strong style="font-size:14px;line-height:1.35;">Bahaya Bahan Kimia Korosif</strong>
+                <div class="video-row__body__bottom" style="margin-top:10px;">
+                  <span>03.46</span>
+                  <button class="btn btn-secondary btn-sm" style="opacity:.6;">Unduh</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           16. SCIENCE QUEST
+           ======================================================= -->
+      <section class="screen" id="screen-science-quest" data-screen="science-quest">
+        <div class="statusbar only-mobile" style="position:relative;z-index:2;color:#fff;">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="quest-hero">
+          <img class="bg" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1000&q=60" alt="Pemandangan sungai dan gunung">
+          <div class="pagehead">
+            <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+            <div class="pagehead__title">Science Quest</div>
+            <button class="pagehead__action" aria-label="Info"><svg width="20" height="20"><use href="#ic-info"/></svg></button>
+          </div>
+          <div class="quest-level">🥇 Level 1 · Peneliti Muda</div>
+        </div>
+        <div class="content-shell" style="max-width:680px;">
+          <div class="card quest-mission" style="margin-top:-20px;">
+            <h3>Misi: Selamatkan Sungai Kita!</h3>
+            <p>Desa Makmur terancam! Air sungai berubah warna dan warga sakit perut. Ujilah sampel Air sungai untuk menentukan tingkat keasamannya!</p>
+            <button class="btn btn-primary btn-block" data-nav="sim-titrasi">Mulai Misi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           17. ENSIKLOPEDIA
+           ======================================================= -->
+      <section class="screen" id="screen-ensiklopedia" data-screen="ensiklopedia">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Ensiklopedia</div>
+          <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+        </div>
+
+        <div class="content-shell">
+          <div class="search-bar">
+            <svg width="18" height="18"><use href="#ic-search"/></svg>
+            <input class="input" type="text" placeholder="Cari unsur, senyawa, atau topik...">
+          </div>
+
+          <div class="cat-scroll">
+            <button class="cat-scroll__arrow" aria-label="Sebelumnya"><svg width="14" height="14"><use href="#ic-left"/></svg></button>
+            <div class="cat-scroll__items">
+              <div class="cat-item"><div class="cat-item__icon" style="background:#6C4AB6;"><svg width="24" height="24" stroke="#fff"><use href="#ic-flask"/></svg></div><span>Unsur</span></div>
+              <div class="cat-item"><div class="cat-item__icon" style="background:#D8413F;"><svg width="24" height="24" stroke="#fff"><use href="#ic-bolt"/></svg></div><span>Senyawa</span></div>
+              <div class="cat-item"><div class="cat-item__icon" style="background:#E0A030;"><svg width="24" height="24" stroke="#fff"><use href="#ic-bolt"/></svg></div><span>Fisika</span></div>
+              <div class="cat-item"><div class="cat-item__icon" style="background:#2F9E5B;"><svg width="24" height="24" stroke="#fff"><use href="#ic-leaf"/></svg></div><span>Biologi</span></div>
+            </div>
+            <button class="cat-scroll__arrow" aria-label="Berikutnya"><svg width="14" height="14"><use href="#ic-right"/></svg></button>
+          </div>
+
+          <div class="dropdown-field"><span>Unsur Populer</span><svg width="16" height="16"><use href="#ic-chev-right" style="transform:rotate(90deg)"/></svg></div>
+          <div class="element-grid">
+            <div class="card element-card"><strong>H</strong><span>Hidrogen</span></div>
+            <div class="card element-card"><strong>O</strong><span>Oksigen</span></div>
+            <div class="card element-card"><strong>Fe</strong><span>Besi</span></div>
+          </div>
+
+          <div class="dropdown-field" style="margin-top:22px;"><span>Topik Populer</span></div>
+          <div class="list-stack">
+            <div class="card topic-row"><span class="ic">🍎</span><strong>Hukum Newton</strong><svg width="16" height="16"><use href="#ic-chev-right"/></svg></div>
+            <div class="card topic-row"><span class="ic">🌱</span><strong>Fotosintesis</strong><svg width="16" height="16"><use href="#ic-chev-right"/></svg></div>
+            <div class="card topic-row"><span class="ic">🧬</span><strong>Struktur DNA</strong><svg width="16" height="16"><use href="#ic-chev-right"/></svg></div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           18. JURNAL (LIST)
+           ======================================================= -->
+      <section class="screen" id="screen-jurnal" data-screen="jurnal">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="content-shell">
+          <div class="pagehead" style="padding:6px 0 14px;">
+            <button class="pagehead__back only-mobile" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+            <div class="pagehead__title">Jurnal</div>
+            <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+          </div>
+
+          <div class="chip-row">
+            <button class="chip is-active" data-filter="semua">Semua</button>
+            <button class="chip" data-filter="draf">Draf</button>
+            <button class="chip" data-filter="selesai">Selesai</button>
+          </div>
+
+          <div class="list-stack" style="margin-top:18px;">
+            <div class="card journal-row" data-nav="laporan">
+              <div class="journal-row__icon" style="background:var(--grad-card);"><svg width="20" height="20" stroke="#fff"><use href="#ic-flask"/></svg></div>
+              <div class="journal-row__body"><strong>Titrasi Asam Basa</strong><span>20 Mei 2026 - 10.30</span></div>
+              <span class="journal-row__status done">Selesai</span>
+            </div>
+            <div class="card journal-row" data-nav="laporan">
+              <div class="journal-row__icon" style="background:#E0833F;"><span style="font-size:16px;">Ω</span></div>
+              <div class="journal-row__body"><strong>Hukum Ohm</strong><span>21 Mei 2026 - 09.20</span></div>
+              <span class="journal-row__status done">Selesai</span>
+            </div>
+            <div class="card journal-row" data-nav="laporan">
+              <div class="journal-row__icon" style="background:#3A7BD5;"><svg width="20" height="20" stroke="#fff"><use href="#ic-bolt"/></svg></div>
+              <div class="journal-row__body"><strong>Gerak Parabola</strong><span>22 Mei 2026 - 07.54</span></div>
+              <span class="journal-row__status draft">Draf</span>
+            </div>
+          </div>
+
+          <div style="padding:22px 0 8px;">
+            <button class="btn btn-primary btn-block" data-nav="jurnal">+ Buat Jurnal Baru</button>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item is-active" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- =======================================================
+           19. LAPORAN (DETAIL)
+           ======================================================= -->
+      <section class="screen" id="screen-laporan" data-screen="laporan">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Laporan: Titrasi Asam Basa</div>
+        </div>
+
+        <div class="content-shell" style="max-width:760px;">
+          <p style="font-weight:700;font-size:15px;margin:0 0 14px;">Laporan: Uji pH Larutan</p>
+          <div class="chip-row" style="margin-bottom:18px;">
+            <button class="chip is-active" data-filter="data">Data</button>
+            <button class="chip" data-filter="analisis">Analisis</button>
+            <button class="chip" data-filter="detail">Detail</button>
+            <button class="chip" data-filter="lampiran">Lampiran</button>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Sampel</th><th>pH</th><th>Warna</th><th>Catatan</th></tr></thead>
+              <tbody>
+                <tr><td>Air Hujan</td><td>5,6</td><td>-</td><td>Asam Lemah</td></tr>
+                <tr><td>Air Sabun</td><td>9,3</td><td>-</td><td>Basa</td></tr>
+                <tr><td>Air jeruk</td><td>2,4</td><td>-</td><td>Asam Kuat</td></tr>
+                <tr><td>Air Sungai</td><td>6,8</td><td>-</td><td>Netral</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin:22px 0 10px;font-size:15px;" class="hidden-mobile">Kesimpulan</h4>
+          <p style="margin:0 0 8px;padding:0 20px;font-size:14px;font-weight:600;" class="only-mobile">Kesimpulan</p>
+          <div class="card conclusion-box">
+            <p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--c-text-soft);">Sebagian besar sampel bersifat asam, Air sabun bersifat basa, Air sungai relatif netral.</p>
+          </div>
+
+          <div class="report-actions">
+            <button class="btn btn-primary"><svg width="16" height="16" style="margin-right:4px;"><use href="#ic-pdf"/></svg>Ekspor PDF</button>
+            <button class="btn btn-secondary"><svg width="16" height="16" style="margin-right:4px;"><use href="#ic-share"/></svg>Bagikan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           20. CIRCUIT BUILDER
+           ======================================================= -->
+      <section class="screen" id="screen-circuit-builder" data-screen="circuit-builder">
+        <div class="statusbar only-mobile">
+          <span>8:30</span>
+          <div class="statusbar__icons">▮▮▮ 📶 🔋</div>
+        </div>
+        <div class="pagehead">
+          <button class="pagehead__back" data-nav-back aria-label="Kembali"><svg width="20" height="20"><use href="#ic-back"/></svg></button>
+          <div class="pagehead__title">Circuit Builder</div>
+          <button class="pagehead__action" aria-label="Opsi"><svg width="20" height="20"><use href="#ic-dots"/></svg></button>
+        </div>
+
+        <div class="content-shell">
+          <div class="circuit-page-grid">
+            <div>
+              <div class="card circuit-board">
+                <svg class="circuit-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+                  <!-- top wire with resistor -->
+                  <line x1="40" y1="30" x2="140" y2="30" stroke="var(--c-text)" stroke-width="3"/>
+                  <path d="M140 30 l8 -10 l10 20 l10 -20 l10 20 l10 -20 l8 10" fill="none" stroke="var(--c-text)" stroke-width="3" stroke-linejoin="round"/>
+                  <line x1="186" y1="30" x2="280" y2="30" stroke="var(--c-text)" stroke-width="3"/>
+                  <!-- right wire down to bulb -->
+                  <line x1="280" y1="30" x2="280" y2="100" stroke="var(--c-text)" stroke-width="3"/>
+                  <!-- bulb -->
+                  <circle cx="280" cy="130" r="26" fill="#FEE29D" stroke="#E0A030" stroke-width="2.5"/>
+                  <path d="M270 122 q10 16 20 0 M270 130 q10 14 20 0" stroke="#C9831A" stroke-width="1.6" fill="none"/>
+                  <!-- right wire down to bottom -->
+                  <line x1="280" y1="156" x2="280" y2="190" stroke="var(--c-text)" stroke-width="3"/>
+                  <line x1="40" y1="190" x2="280" y2="190" stroke="var(--c-text)" stroke-width="3"/>
+                  <!-- left wire with battery -->
+                  <line x1="40" y1="30" x2="40" y2="80" stroke="var(--c-text)" stroke-width="3"/>
+                  <rect x="22" y="80" width="36" height="60" rx="4" fill="#222" stroke="#000" stroke-width="1.5"/>
+                  <rect x="34" y="74" width="12" height="8" fill="#222"/>
+                  <text x="40" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">9V</text>
+                  <line x1="40" y1="140" x2="40" y2="190" stroke="var(--c-text)" stroke-width="3"/>
+                  <!-- node dot -->
+                  <circle cx="160" cy="190" r="3" fill="var(--c-text)"/>
+                  <!-- labels -->
+                  <text x="163" y="55" font-size="14" font-weight="700" fill="var(--c-text)">R</text>
+                  <text x="150" y="74" font-size="13" fill="var(--c-text-soft)">220 Ω</text>
+                </svg>
+              </div>
+
+              <div class="card ohm-law">
+                <span class="label">Hukum Ohm: V = I x R</span>
+                <strong>9.00 = 0.041x 220 <span class="check">✅</span></strong>
+              </div>
+
+              <div class="section-head"><h2>Komponen</h2></div>
+              <div class="component-grid">
+                <div class="card component-tile"><svg width="26" height="26"><use href="#ic-resistor"/></svg><span>Resistor</span></div>
+                <div class="card component-tile"><svg width="26" height="26"><use href="#ic-bulb"/></svg><span>Lampu</span></div>
+                <div class="card component-tile"><svg width="26" height="26"><use href="#ic-switch"/></svg><span>Switch</span></div>
+                <div class="card component-tile"><svg width="26" height="26"><use href="#ic-inductor"/></svg><span>Induktor</span></div>
+                <div class="card component-tile"><svg width="26" height="26"><use href="#ic-battery"/></svg><span>Baterai</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="circuit-stats">
+                <div class="card circuit-stat"><span>Tegangan (V)</span><strong>9.00</strong></div>
+                <div class="card circuit-stat"><span>Arus (A)</span><strong>0.041</strong></div>
+                <div class="card circuit-stat"><span>Hambatan</span><strong>220</strong></div>
+                <div class="card circuit-stat"><span>Daya (W)</span><strong>0.37</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottomnav">
+          <button class="bottomnav__item" data-nav="beranda"><svg><use href="#ic-home"/></svg>Beranda</button>
+          <button class="bottomnav__item is-active" data-nav="praktikum"><svg><use href="#ic-flask"/></svg>Praktikum</button>
+          <button class="bottomnav__item" data-nav="jurnal"><svg><use href="#ic-journal"/></svg>Aktivitas</button>
+          <button class="bottomnav__item" data-nav="profil"><svg><use href="#ic-user"/></svg>Profil</button>
+        </nav>
+      </section>
+
+    </div> <!-- /.screens -->
+  </div> <!-- /.main-col -->
+</div> <!-- /#app -->
+
+<script src="app.js"></script>
+</body>
+</html>
